@@ -80,7 +80,7 @@ public class CheatConsole : BlasIIMod
             _background = UIModder.Create(new RectCreationOptions()
             {
                 Name = "Background",
-                XRange = new Vector2(0, 0.4f),
+                XRange = new Vector2(0, 0.7f),
                 YRange = new Vector2(0, 0.5f),
                 Parent = UIModder.Parents.GameLogic,
                 Pivot = Vector2.zero,
@@ -126,8 +126,11 @@ public class CheatConsole : BlasIIMod
             lower.rectTransform.offsetMin = new Vector2(X_BORDER, Y_BORDER);
             lower.rectTransform.offsetMax = new Vector2(-X_BORDER, INPUT_HEIGHT - Y_BORDER);
 
-            upper.text = "This is the very first line of text.  It can be super long and should hopefully overflow onto the next line, here is a lot of nonsense words to make that happen.   A B A B A B A B A B A B A B A B A B A B A B A B A B A B A B A B.\nThis is the next line of text.";
-            lower.text = "slotname set New_rando_test";
+            upper.text = "Cheat Console ready for use.  Type help to display a list of commands.\n<#D3D3D3>> help</color>\nAvailable commands: help, health, fervour, guilt\n<#D3D3D3>> health fill</color>\nHealth has been filled to max (320)";
+            lower.text = "Begin typing a command...";
+            lower.color = Color.gray;
+            lower.fontStyle = FontStyles.Italic;
+            //lower.text = "slotname set New_rando_test";
 
             //var upper = UIModder.Create(new RectCreationOptions()
             //{

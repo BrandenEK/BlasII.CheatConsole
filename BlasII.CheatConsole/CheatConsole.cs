@@ -65,7 +65,10 @@ public class CheatConsole : BlasIIMod
         }
     }
 
-    private const int LOWER_SIZE = 45;
+    private const int INPUT_HEIGHT = 45;
+    private const int TEXT_SIZE = 26;
+    private const int X_BORDER = 20;
+    private const int Y_BORDER = 5;
 
     /// <summary>
     /// Process input and update commands
@@ -94,10 +97,17 @@ public class CheatConsole : BlasIIMod
                 Parent = _background.rectTransform,
                 XRange = new Vector2(0, 1),
                 YRange = new Vector2(0, 1),
-            }).AddImage();
+            }).AddText(new TextCreationOptions()
+            {
+                Alignment = TextAlignmentOptions.TopLeft,
+                Font = UIModder.Fonts.Arial,
+                FontSize = TEXT_SIZE,
+                UseRichText = true,
+                WordWrap = true,
+            });
 
-            upper.rectTransform.offsetMin = new Vector2(10, LOWER_SIZE + 5);
-            upper.rectTransform.offsetMax = new Vector2(-10, -5);
+            upper.rectTransform.offsetMin = new Vector2(X_BORDER, INPUT_HEIGHT + Y_BORDER);
+            upper.rectTransform.offsetMax = new Vector2(-X_BORDER, -Y_BORDER * 2);
 
             var lower = UIModder.Create(new RectCreationOptions()
             {
@@ -105,10 +115,41 @@ public class CheatConsole : BlasIIMod
                 Parent = _background.rectTransform,
                 XRange = new Vector2(0, 1),
                 YRange = new Vector2(0, 0),
-            }).AddImage();
+            }).AddText(new TextCreationOptions()
+            {
+                Alignment = TextAlignmentOptions.Left,
+                Font = UIModder.Fonts.Arial,
+                FontSize = TEXT_SIZE,
+                WordWrap = false,
+            });
 
-            lower.rectTransform.offsetMin = new Vector2(10, 5);
-            lower.rectTransform.offsetMax = new Vector2(-10, LOWER_SIZE - 5);
+            lower.rectTransform.offsetMin = new Vector2(X_BORDER, Y_BORDER);
+            lower.rectTransform.offsetMax = new Vector2(-X_BORDER, INPUT_HEIGHT - Y_BORDER);
+
+            upper.text = "This is the very first line of text.  It can be super long and should hopefully overflow onto the next line, here is a lot of nonsense words to make that happen.   A B A B A B A B A B A B A B A B A B A B A B A B A B A B A B A B.\nThis is the next line of text.";
+            lower.text = "slotname set New_rando_test";
+
+            //var upper = UIModder.Create(new RectCreationOptions()
+            //{
+            //    Name = "UpperText",
+            //    Parent = _background.rectTransform,
+            //    XRange = new Vector2(0, 1),
+            //    YRange = new Vector2(0, 1),
+            //}).AddImage();
+
+            //upper.rectTransform.offsetMin = new Vector2(10, LOWER_SIZE + 5);
+            //upper.rectTransform.offsetMax = new Vector2(-10, -5);
+
+            //var lower = UIModder.Create(new RectCreationOptions()
+            //{
+            //    Name = "LowerText",
+            //    Parent = _background.rectTransform,
+            //    XRange = new Vector2(0, 1),
+            //    YRange = new Vector2(0, 0),
+            //}).AddImage();
+
+            //lower.rectTransform.offsetMin = new Vector2(10, 5);
+            //lower.rectTransform.offsetMax = new Vector2(-10, LOWER_SIZE - 5);
         }
 
         if (_enabled)

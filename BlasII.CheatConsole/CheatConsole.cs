@@ -65,6 +65,8 @@ public class CheatConsole : BlasIIMod
         }
     }
 
+    private const int LOWER_SIZE = 45;
+
     /// <summary>
     /// Process input and update commands
     /// </summary>
@@ -94,7 +96,7 @@ public class CheatConsole : BlasIIMod
                 YRange = new Vector2(0, 1),
             }).AddImage();
 
-            upper.rectTransform.offsetMin = new Vector2(10, 50);
+            upper.rectTransform.offsetMin = new Vector2(10, LOWER_SIZE + 5);
             upper.rectTransform.offsetMax = new Vector2(-10, -5);
 
             var lower = UIModder.Create(new RectCreationOptions()
@@ -106,25 +108,7 @@ public class CheatConsole : BlasIIMod
             }).AddImage();
 
             lower.rectTransform.offsetMin = new Vector2(10, 5);
-            lower.rectTransform.offsetMax = new Vector2(-10, 40);
-
-            //var upper = UIModder.Create(new RectCreationOptions()
-            //{
-            //    Name = "UpperText",
-            //    Parent = _background.rectTransform,
-            //    Pivot = new Vector2(0, 1),
-            //    Position = new Vector2(20, -20),
-            //    Size = new Vector2(_background.rectTransform.sizeDelta.x - 40, _background.rectTransform.sizeDelta.y - 45 - 40),
-            //}).AddImage();
-
-            //var lower = UIModder.Create(new RectCreationOptions()
-            //{
-            //    Name = "LowerText",
-            //    Parent = _background.rectTransform,
-            //    Pivot = new Vector2(0, 0),
-            //    Position = new Vector2(10, 5),
-            //    Size = new Vector2(_background.rectTransform.sizeDelta.x - 40, 35),
-            //}).AddImage();
+            lower.rectTransform.offsetMax = new Vector2(-10, LOWER_SIZE - 5);
         }
 
         if (_enabled)

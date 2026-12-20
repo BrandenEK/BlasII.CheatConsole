@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace BlasII.CheatConsole;
 
@@ -30,6 +31,9 @@ public class CheatConsole : BlasIIMod
     private bool _enabled = false;
     private string _currentText = string.Empty;
 
+    private Sprite _backgroundImage;
+    private Image _background;
+
     /// <summary>
     /// Register and initialize handlers
     /// </summary>
@@ -40,6 +44,12 @@ public class CheatConsole : BlasIIMod
             { "ToggleConsole", KeyCode.Backslash },
             { "PreviousCommand", KeyCode.UpArrow },
             { "NextCommand", KeyCode.DownArrow },
+        });
+
+        FileHandler.LoadDataAsSprite("background.png", out _backgroundImage, new ModdingAPI.Files.SpriteImportOptions()
+        {
+            Border = new Vector4(150, 45, 150, 10),
+            Pivot = Vector2.zero
         });
     }
 
@@ -60,6 +70,63 @@ public class CheatConsole : BlasIIMod
     /// </summary>
     protected override void OnUpdate()
     {
+        if (UnityEngine.Input.GetKeyDown(KeyCode.Alpha1))
+        {
+            _background = UIModder.Create(new RectCreationOptions()
+            {
+                Name = "Background",
+                XRange = new Vector2(0, 0.4f),
+                YRange = new Vector2(0, 0.5f),
+                Parent = UIModder.Parents.GameLogic,
+                Pivot = Vector2.zero,
+            }).AddImage(new ImageCreationOptions()
+            {
+                Sprite = _backgroundImage,
+                Type = Image.Type.Tiled,
+                Color = new Color(1, 1, 1, 0.8f),
+            });
+
+            var upper = UIModder.Create(new RectCreationOptions()
+            {
+                Name = "UpperText",
+                Parent = _background.rectTransform,
+                XRange = new Vector2(0, 1),
+                YRange = new Vector2(0, 1),
+            }).AddImage();
+
+            upper.rectTransform.offsetMin = new Vector2(10, 50);
+            upper.rectTransform.offsetMax = new Vector2(-10, -5);
+
+            var lower = UIModder.Create(new RectCreationOptions()
+            {
+                Name = "LowerText",
+                Parent = _background.rectTransform,
+                XRange = new Vector2(0, 1),
+                YRange = new Vector2(0, 0),
+            }).AddImage();
+
+            lower.rectTransform.offsetMin = new Vector2(10, 5);
+            lower.rectTransform.offsetMax = new Vector2(-10, 40);
+
+            //var upper = UIModder.Create(new RectCreationOptions()
+            //{
+            //    Name = "UpperText",
+            //    Parent = _background.rectTransform,
+            //    Pivot = new Vector2(0, 1),
+            //    Position = new Vector2(20, -20),
+            //    Size = new Vector2(_background.rectTransform.sizeDelta.x - 40, _background.rectTransform.sizeDelta.y - 45 - 40),
+            //}).AddImage();
+
+            //var lower = UIModder.Create(new RectCreationOptions()
+            //{
+            //    Name = "LowerText",
+            //    Parent = _background.rectTransform,
+            //    Pivot = new Vector2(0, 0),
+            //    Position = new Vector2(10, 5),
+            //    Size = new Vector2(_background.rectTransform.sizeDelta.x - 40, 35),
+            //}).AddImage();
+        }
+
         if (_enabled)
         {
             if (InputHandler.GetKeyDown("PreviousCommand"))

@@ -37,7 +37,7 @@ internal class AbilityCommand : ModComplexCommand
         }
 
         // Unlock the single ability
-        Write("Adding ability: " + id);
+        Write("Unlocking ability: " + id);
         CoreCache.AbilitiesUnlockManager.SetAbility(ability, true);
     }
 

@@ -20,11 +20,11 @@ public class CheatConsole : BlasIIMod
 {
     internal CheatConsole() : base(ModInfo.MOD_ID, ModInfo.MOD_NAME, ModInfo.MOD_AUTHOR, ModInfo.MOD_VERSION) { }
 
-    private readonly CommandHistory _history = new();
     private readonly HelpCommand _helpCommand = new();
 
     private bool _enabled = false;
 
+    private HistoryHandler _historyHandler;
     private TextHandler _textHandler;
     private UIHandler _uiHandler;
 
@@ -40,6 +40,7 @@ public class CheatConsole : BlasIIMod
             { "NextCommand", KeyCode.DownArrow },
         });
 
+        _historyHandler = new HistoryHandler();
         _textHandler = new TextHandler();
         _uiHandler = new UIHandler(FileHandler);
     }
@@ -64,10 +65,10 @@ public class CheatConsole : BlasIIMod
         if (_enabled)
         {
             if (InputHandler.GetKeyDown("PreviousCommand"))
-                _textHandler.UpdateText(_history.GetPreviousCommand());
+                _textHandler.UpdateText(_historyHandler.GetPreviousCommand());
 
             if (InputHandler.GetKeyDown("NextCommand"))
-                _textHandler.UpdateText(_history.GetNextCommand());
+                _textHandler.UpdateText(_historyHandler.GetNextCommand());
 
             _textHandler.ProcessKeyInput();
             _uiHandler.UpdateInputText(_textHandler.GetCurrentText());
@@ -119,7 +120,7 @@ public class CheatConsole : BlasIIMod
     public void ProcessCommand(string command)
     {
         ModLog.Custom("[CONSOLE] " + command, System.Drawing.Color.White);
-        _history.OnEnterCommand(command);
+        _historyHandler.OnEnterCommand(command);
 
         command = command.Trim();
         if (string.IsNullOrEmpty(command))

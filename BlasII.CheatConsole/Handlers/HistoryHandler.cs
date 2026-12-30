@@ -1,13 +1,13 @@
 ﻿using System.Collections.Generic;
 
-namespace BlasII.CheatConsole;
+namespace BlasII.CheatConsole.Handlers;
 
 /// <summary>
-/// Tracks the history of commands that have been entered
+/// Handles the history of commands that have been entered
 /// </summary>
-public class CommandHistory
+public class HistoryHandler
 {
-    private readonly List<string> _pastCommands = new List<string>();
+    private readonly List<string> _pastCommands = new();
 
     private int _currIdx = -1;
 

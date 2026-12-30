@@ -27,7 +27,6 @@ public class CheatConsole : BlasIIMod
     private readonly HelpCommand _helpCommand = new();
 
     private bool _enabled = false;
-    private string _currentText = string.Empty;
 
     private TextHandler _textHandler;
     private UIHandler _uiHandler;
@@ -68,12 +67,13 @@ public class CheatConsole : BlasIIMod
         if (_enabled)
         {
             if (InputHandler.GetKeyDown("PreviousCommand"))
-                _currentText = _history.GetPreviousCommand();
+                _textHandler.UpdateText(_history.GetPreviousCommand());
 
             if (InputHandler.GetKeyDown("NextCommand"))
-                _currentText = _history.GetNextCommand();
+                _textHandler.UpdateText(_history.GetNextCommand());
 
             ProcessKeyInput();
+            _uiHandler.UpdateInputText(_textHandler.GetCurrentText());
         }
 
         bool canToggle = _enabled || (!InputHandler.InputBlocked && SceneHelper.GameSceneLoaded);
@@ -137,13 +137,11 @@ public class CheatConsole : BlasIIMod
                     _currentText += c;
             }
         }
-
-        _uiHandler.TEMP_UpdateText(_currentText);
     }
 
     private void ResetConsole()
     {
-        _currentText = string.Empty;
+        _textHandler.UpdateText(string.Empty);
     }
 
     private void ProcessCommand(string command)

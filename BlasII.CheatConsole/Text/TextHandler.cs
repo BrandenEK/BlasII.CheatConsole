@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BlasII.CheatConsole.Text;
 
@@ -11,5 +7,15 @@ namespace BlasII.CheatConsole.Text;
 /// </summary>
 internal class TextHandler
 {
+    private string _currentText = string.Empty;
 
+    public void UpdateText(string text)
+    {
+        _currentText = text;
+    }
+
+    public string GetCurrentText()
+    {
+        return _currentText;
+    }
 }

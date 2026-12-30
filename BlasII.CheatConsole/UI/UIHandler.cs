@@ -7,6 +7,9 @@ using UnityEngine.UI;
 
 namespace BlasII.CheatConsole.UI;
 
+/// <summary>
+/// Handles displaying and updating the UI
+/// </summary>
 internal class UIHandler
 {
     private Image _consoleImage;

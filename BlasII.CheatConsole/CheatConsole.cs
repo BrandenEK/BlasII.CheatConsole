@@ -1,6 +1,7 @@
 ﻿using BlasII.CheatConsole.Commands;
 using BlasII.CheatConsole.Commands.Complex;
 using BlasII.CheatConsole.Commands.Simple;
+using BlasII.CheatConsole.Text;
 using BlasII.CheatConsole.UI;
 using BlasII.Framework.UI;
 using BlasII.ModdingAPI;
@@ -28,6 +29,7 @@ public class CheatConsole : BlasIIMod
     private bool _enabled = false;
     private string _currentText = string.Empty;
 
+    private TextHandler _textHandler;
     private UIHandler _uiHandler;
 
     /// <summary>
@@ -42,6 +44,7 @@ public class CheatConsole : BlasIIMod
             { "NextCommand", KeyCode.DownArrow },
         });
 
+        _textHandler = new TextHandler();
         _uiHandler = new UIHandler(FileHandler);
     }
 

@@ -1,4 +1,5 @@
 ﻿using BlasII.Framework.UI;
+using BlasII.ModdingAPI;
 using BlasII.ModdingAPI.Files;
 using Il2CppTMPro;
 using UnityEngine;
@@ -16,11 +17,30 @@ internal class UIHandler
 
     public UIHandler(FileHandler file)
     {
-        file.LoadDataAsSprite("background.png", out _consoleSprite, new ModdingAPI.Files.SpriteImportOptions()
+        file.LoadDataAsSprite("background.png", out _consoleSprite, new SpriteImportOptions()
         {
             Border = new Vector4(150, 45, 150, 10),
             Pivot = Vector2.zero
         });
+    }
+
+    public void ShowConsole()
+    {
+        ModLog.Info("Showing console UI");
+
+        if (_consoleImage == null)
+            CreateUI();
+
+        _consoleImage.gameObject.SetActive(true);
+    }
+
+    public void HideConsole()
+    {
+        if (_consoleImage != null)
+        {
+            ModLog.Info("Hiding console UI");
+            _consoleImage.gameObject.SetActive(false);
+        }
     }
 
     private void CreateUI()

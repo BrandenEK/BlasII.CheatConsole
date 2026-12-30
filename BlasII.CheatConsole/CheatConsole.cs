@@ -56,7 +56,7 @@ public class CheatConsole : BlasIIMod
         if (_enabled)
         {
             _enabled = false;
-            GetConsoleObject().gameObject.SetActive(false);
+            _uiHandler.HideConsole();
         }
     }
 
@@ -81,12 +81,17 @@ public class CheatConsole : BlasIIMod
         if (InputHandler.GetKeyDown("ToggleConsole") && canToggle)
         {
             _enabled = !_enabled;
-            GetConsoleObject().gameObject.SetActive(_enabled);
 
             if (_enabled)
+            {
+                _uiHandler.ShowConsole();
                 OnEnable();
+            }
             else
+            {
+                _uiHandler.HideConsole();
                 OnDisable();
+            }
         }
 
         foreach (var cmd in CommandRegister.Commands)
@@ -135,9 +140,9 @@ public class CheatConsole : BlasIIMod
 
         bool hasText = _currentText.Length > 0;
 
-        consoleText.text = hasText ? _currentText : "Begin typing a command...";
-        consoleText.fontStyle = hasText ? FontStyles.Normal : FontStyles.Italic;
-        consoleText.color = hasText ? Color.white : Color.gray;
+        //consoleText.text = hasText ? _currentText : "Begin typing a command...";
+        //consoleText.fontStyle = hasText ? FontStyles.Normal : FontStyles.Italic;
+        //consoleText.color = hasText ? Color.white : Color.gray;
     }
 
     private void ResetConsole()
@@ -181,43 +186,43 @@ public class CheatConsole : BlasIIMod
         }
     }
 
-    private GameObject GetConsoleObject()
-    {
-        // If console object already exists, return it
-        if (consoleObject != null)
-            return consoleObject.gameObject;
+    //private GameObject GetConsoleObject()
+    //{
+    //    // If console object already exists, return it
+    //    if (consoleObject != null)
+    //        return consoleObject.gameObject;
 
-        // Create console background
-        consoleObject = UIModder.Create(new RectCreationOptions()
-        {
-            Name = "CheatConsole",
-            Pivot = Vector2.zero,
-            Position = Vector2.zero,
-            Size = new Vector2(800, 50),
-            XRange = Vector2.zero,
-            YRange = Vector2.zero,
-        }).AddImage(new ImageCreationOptions()
-        {
-            Color = new Color(0.15f, 0.15f, 0.15f, 0.9f)
-        }).rectTransform;
+    //    // Create console background
+    //    consoleObject = UIModder.Create(new RectCreationOptions()
+    //    {
+    //        Name = "CheatConsole",
+    //        Pivot = Vector2.zero,
+    //        Position = Vector2.zero,
+    //        Size = new Vector2(800, 50),
+    //        XRange = Vector2.zero,
+    //        YRange = Vector2.zero,
+    //    }).AddImage(new ImageCreationOptions()
+    //    {
+    //        Color = new Color(0.15f, 0.15f, 0.15f, 0.9f)
+    //    }).rectTransform;
 
-        // Create console text
-        consoleText = UIModder.Create(new RectCreationOptions()
-        {
-            Name = "Text",
-            Parent = consoleObject,
-            Position = new Vector2(10, 0),
-            Size = new Vector2(790, 50),
-        }).AddText(new TextCreationOptions()
-        {
-            Alignment = TextAlignmentOptions.Left,
-            Font = UIModder.Fonts.Arial,
-            FontSize = 28,
-        });
+    //    // Create console text
+    //    consoleText = UIModder.Create(new RectCreationOptions()
+    //    {
+    //        Name = "Text",
+    //        Parent = consoleObject,
+    //        Position = new Vector2(10, 0),
+    //        Size = new Vector2(790, 50),
+    //    }).AddText(new TextCreationOptions()
+    //    {
+    //        Alignment = TextAlignmentOptions.Left,
+    //        Font = UIModder.Fonts.Arial,
+    //        FontSize = 28,
+    //    });
 
-        consoleObject.gameObject.SetActive(false);
-        return consoleObject.gameObject;
-    }
+    //    consoleObject.gameObject.SetActive(false);
+    //    return consoleObject.gameObject;
+    //}
 
     /// <summary>
     /// Register all built-in commands

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace BlasII.CheatConsole.Text;
+namespace BlasII.CheatConsole.Handlers;
 
 /// <summary>
 /// Handles modifying the player input text

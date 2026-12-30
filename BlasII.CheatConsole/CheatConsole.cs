@@ -1,8 +1,7 @@
 ﻿using BlasII.CheatConsole.Commands;
 using BlasII.CheatConsole.Commands.Complex;
 using BlasII.CheatConsole.Commands.Simple;
-using BlasII.CheatConsole.Text;
-using BlasII.CheatConsole.UI;
+using BlasII.CheatConsole.Handlers;
 using BlasII.ModdingAPI;
 using BlasII.ModdingAPI.Assets;
 using BlasII.ModdingAPI.Helpers;

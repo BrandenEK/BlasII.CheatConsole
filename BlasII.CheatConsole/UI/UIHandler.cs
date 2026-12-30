@@ -7,6 +7,9 @@ using UnityEngine.UI;
 
 namespace BlasII.CheatConsole.UI;
 
+/// <summary>
+/// Handles displaying and updating the UI
+/// </summary>
 internal class UIHandler
 {
     private Image _consoleImage;
@@ -24,15 +27,6 @@ internal class UIHandler
         });
     }
 
-    public void TEMP_UpdateText(string text)
-    {
-        bool hasText = text.Length > 0;
-
-        _inputText.text = hasText ? text : "Begin typing a command...";
-        _inputText.fontStyle = hasText ? FontStyles.Normal : FontStyles.Italic;
-        _inputText.color = hasText ? Color.white : Color.gray;
-    }
-
     public void ShowConsole()
     {
         ModLog.Info("Showing console UI");
@@ -40,6 +34,7 @@ internal class UIHandler
         if (_consoleImage == null)
             CreateUI();
 
+        UpdateInputText(string.Empty);
         _consoleImage.gameObject.SetActive(true);
     }
 
@@ -48,10 +43,19 @@ internal class UIHandler
         if (_consoleImage != null)
         {
             ModLog.Info("Hiding console UI");
-            _consoleImage.gameObject.SetActive(false);
 
-            TEMP_UpdateText(string.Empty);
+            _consoleImage.gameObject.SetActive(false);
+            UpdateInputText(string.Empty);
         }
+    }
+
+    public void UpdateInputText(string text)
+    {
+        bool hasText = text.Length > 0;
+
+        _inputText.text = hasText ? text : "Begin typing a command...";
+        _inputText.fontStyle = hasText ? FontStyles.Normal : FontStyles.Italic;
+        _inputText.color = hasText ? Color.white : Color.gray;
     }
 
     private void CreateUI()

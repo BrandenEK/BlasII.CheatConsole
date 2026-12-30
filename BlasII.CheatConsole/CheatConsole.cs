@@ -3,12 +3,10 @@ using BlasII.CheatConsole.Commands.Complex;
 using BlasII.CheatConsole.Commands.Simple;
 using BlasII.CheatConsole.Text;
 using BlasII.CheatConsole.UI;
-using BlasII.Framework.UI;
 using BlasII.ModdingAPI;
 using BlasII.ModdingAPI.Assets;
 using BlasII.ModdingAPI.Helpers;
 using Il2CppTGK.Inventory;
-using Il2CppTMPro;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -72,7 +70,7 @@ public class CheatConsole : BlasIIMod
             if (InputHandler.GetKeyDown("NextCommand"))
                 _textHandler.UpdateText(_history.GetNextCommand());
 
-            ProcessKeyInput();
+            _textHandler.ProcessKeyInput();
             _uiHandler.UpdateInputText(_textHandler.GetCurrentText());
         }
 
@@ -111,40 +109,15 @@ public class CheatConsole : BlasIIMod
         InputHandler.InputBlocked = false;
     }
 
-    private void ProcessKeyInput()
-    {
-        foreach (char c in Input.inputString)
-        {
-            // Backspace
-            if (c == '\b')
-            {
-                if (_currentText.Length > 0)
-                    _currentText = _currentText[..^1];
-            }
-            // Confirm
-            else if (c == '\n' || c == '\r')
-            {
-                if (_currentText.Length > 0)
-                {
-                    ProcessCommand(_currentText);
-                    ResetConsole();
-                }
-            }
-            // Regular character
-            else
-            {
-                if (c != ' ' || _currentText.Length > 0)
-                    _currentText += c;
-            }
-        }
-    }
-
     private void ResetConsole()
     {
         _textHandler.UpdateText(string.Empty);
     }
 
-    private void ProcessCommand(string command)
+    /// <summary>
+    /// Executes the specified command
+    /// </summary>
+    public void ProcessCommand(string command)
     {
         ModLog.Custom("[CONSOLE] " + command, System.Drawing.Color.White);
         _history.OnEnterCommand(command);

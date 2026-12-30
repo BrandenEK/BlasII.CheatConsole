@@ -48,8 +48,8 @@ internal class UIHandler
         _consoleImage = UIModder.Create(new RectCreationOptions()
         {
             Name = "Background",
-            XRange = new Vector2(0, 0.7f),
-            YRange = new Vector2(0, 0.5f),
+            AnchorX = new Vector2(0, 0.7f),
+            AnchorY = new Vector2(0, 0.5f),
             Parent = UIModder.Parents.GameLogic,
             Pivot = Vector2.zero,
         }).AddImage(new ImageCreationOptions()
@@ -63,8 +63,10 @@ internal class UIHandler
         {
             Name = "UpperText",
             Parent = _consoleImage.rectTransform,
-            XRange = new Vector2(0, 1),
-            YRange = new Vector2(0, 1),
+            AnchorX = new Vector2(0, 1),
+            AnchorY = new Vector2(0, 1),
+            OffsetX = new Vector2(X_BORDER, -X_BORDER),
+            OffsetY = new Vector2(INPUT_HEIGHT + Y_BORDER, -Y_BORDER * 2),
         }).AddText(new TextCreationOptions()
         {
             Alignment = TextAlignmentOptions.TopLeft,
@@ -74,15 +76,14 @@ internal class UIHandler
             WordWrap = true,
         });
 
-        _resultText.rectTransform.offsetMin = new Vector2(X_BORDER, INPUT_HEIGHT + Y_BORDER);
-        _resultText.rectTransform.offsetMax = new Vector2(-X_BORDER, -Y_BORDER * 2);
-
         _inputText = UIModder.Create(new RectCreationOptions()
         {
             Name = "LowerText",
             Parent = _consoleImage.rectTransform,
-            XRange = new Vector2(0, 1),
-            YRange = new Vector2(0, 0),
+            AnchorX = new Vector2(0, 1),
+            AnchorY = new Vector2(0, 0),
+            OffsetX = new Vector2(X_BORDER, -X_BORDER),
+            OffsetY = new Vector2(Y_BORDER, INPUT_HEIGHT - Y_BORDER),
         }).AddText(new TextCreationOptions()
         {
             Alignment = TextAlignmentOptions.Left,
@@ -90,9 +91,6 @@ internal class UIHandler
             FontSize = TEXT_SIZE,
             WordWrap = false,
         });
-
-        _inputText.rectTransform.offsetMin = new Vector2(X_BORDER, Y_BORDER);
-        _inputText.rectTransform.offsetMax = new Vector2(-X_BORDER, INPUT_HEIGHT - Y_BORDER);
 
         _resultText.text = "Cheat Console ready for use.  Type help to display a list of commands.\n<#D3D3D3>> help</color>\nAvailable commands: help, health, fervour, guilt\n<#D3D3D3>> health fill</color>\nHealth has been filled to max (320)";
         _inputText.text = "Begin typing a command...";

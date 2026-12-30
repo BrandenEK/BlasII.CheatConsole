@@ -25,9 +25,6 @@ public class CheatConsole : BlasIIMod
     private readonly CommandHistory _history = new();
     private readonly HelpCommand _helpCommand = new();
 
-    private RectTransform consoleObject;
-    private TextMeshProUGUI consoleText;
-
     private bool _enabled = false;
     private string _currentText = string.Empty;
 
@@ -138,11 +135,7 @@ public class CheatConsole : BlasIIMod
             }
         }
 
-        bool hasText = _currentText.Length > 0;
-
-        //consoleText.text = hasText ? _currentText : "Begin typing a command...";
-        //consoleText.fontStyle = hasText ? FontStyles.Normal : FontStyles.Italic;
-        //consoleText.color = hasText ? Color.white : Color.gray;
+        _uiHandler.TEMP_UpdateText(_currentText);
     }
 
     private void ResetConsole()

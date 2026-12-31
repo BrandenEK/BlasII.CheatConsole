@@ -41,10 +41,10 @@ public abstract class ModBaseCommand(string name)
     /// <summary>
     /// Logs an info message to the console
     /// </summary>
-    protected void Write(string message) => ModLog.Info("[CONSOLE] " + message);
+    protected void Write(string message) => Main.CheatConsole.OnInfoLogged(message);
 
     /// <summary>
     /// Logs an error message to the console
     /// </summary>
-    protected void WriteFailure(string message) => ModLog.Error("[CONSOLE] " + message);
+    protected void WriteFailure(string message) => Main.CheatConsole.OnErrorLogged(message);
 }

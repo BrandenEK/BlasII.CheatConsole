@@ -51,11 +51,22 @@ internal class UIHandler
 
     public void UpdateInputText(string text)
     {
+        if (_consoleImage == null)
+            throw new System.Exception("UI has not been created yet!");
+
         bool hasText = text.Length > 0;
 
         _inputText.text = hasText ? text : "Begin typing a command...";
         _inputText.fontStyle = hasText ? FontStyles.Normal : FontStyles.Italic;
         _inputText.color = hasText ? Color.white : Color.gray;
+    }
+
+    public void UpdateResultText(string text)
+    {
+        if (_consoleImage == null)
+            throw new System.Exception("UI has not been created yet!");
+
+        _resultText.text = text;
     }
 
     private void CreateUI()
@@ -106,11 +117,6 @@ internal class UIHandler
             FontSize = TEXT_SIZE,
             WordWrap = false,
         });
-
-        _resultText.text = "Cheat Console ready for use.  Type help to display a list of commands.\n<#D3D3D3>> help</color>\nAvailable commands: help, health, fervour, guilt\n<#D3D3D3>> health fill</color>\nHealth has been filled to max (320)";
-        _inputText.text = "Begin typing a command...";
-        _inputText.color = Color.gray;
-        _inputText.fontStyle = FontStyles.Italic;
     }
 
     private const int INPUT_HEIGHT = 45;

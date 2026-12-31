@@ -25,6 +25,7 @@ public class CheatConsole : BlasIIMod
     private bool _enabled = false;
 
     private HistoryHandler _historyHandler;
+    private LogHandler _logHandler;
     private TextHandler _textHandler;
     private UIHandler _uiHandler;
 
@@ -41,6 +42,7 @@ public class CheatConsole : BlasIIMod
         });
 
         _historyHandler = new HistoryHandler();
+        _logHandler = new LogHandler();
         _textHandler = new TextHandler();
         _uiHandler = new UIHandler(FileHandler);
     }
@@ -104,6 +106,7 @@ public class CheatConsole : BlasIIMod
         InputHandler.InputBlocked = true;
 
         _uiHandler.ShowConsole();
+        _uiHandler.UpdateResultText(_logHandler.CalculateLogText());
         _textHandler.UpdateText(string.Empty);
         _historyHandler.ResetIndex();
     }
@@ -127,9 +130,23 @@ public class CheatConsole : BlasIIMod
         _uiHandler.UpdateInputText(string.Empty);
         _historyHandler.StoreCommand(command);
         _historyHandler.ResetIndex();
+        _logHandler.LogCommand(command);
+        _uiHandler.UpdateResultText(_logHandler.CalculateLogText());
 
         // Move this to a command handler ?
         ProcessCommand(command);
+    }
+
+    internal void OnInfoLogged(string text)
+    {
+        _logHandler.LogInfo(text);
+        _uiHandler.UpdateResultText(_logHandler.CalculateLogText());
+    }
+
+    internal void OnErrorLogged(string text)
+    {
+        _logHandler.LogError(text);
+        _uiHandler.UpdateResultText(_logHandler.CalculateLogText());
     }
 
     /// <summary>
@@ -137,12 +154,10 @@ public class CheatConsole : BlasIIMod
     /// </summary>
     private void ProcessCommand(string command)
     {
-        ModLog.Custom("[CONSOLE] " + command, System.Drawing.Color.White);
-
         command = command.Trim();
         if (string.IsNullOrEmpty(command))
         {
-            ModLog.Error($"[CONSOLE] No command was entered!");
+            OnErrorLogged("No command was entered!");
             return;
         }
 
@@ -155,7 +170,7 @@ public class CheatConsole : BlasIIMod
         ModBaseCommand cmd = CommandRegister.Commands.FirstOrDefault(x => x.Name == name);
         if (cmd == null)
         {
-            ModLog.Error($"[CONSOLE] Command '{name}' is not a valid command!");
+            OnErrorLogged($"Command '{name}' is not a valid command!");
             _helpCommand.Execute([]);
             return;
         }
@@ -166,7 +181,7 @@ public class CheatConsole : BlasIIMod
         }
         catch (System.Exception ex)
         {
-            ModLog.Error($"[CONSOLE] Command '{name}' failed to execute - {ex}");
+            OnErrorLogged($"Command '{name}' failed to execute - {ex}");
         }
     }
 

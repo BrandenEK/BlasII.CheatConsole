@@ -85,20 +85,30 @@ internal class UIHandler
             Color = new Color(1, 1, 1, 0.8f),
         });
 
-        _resultText = UIModder.Create(new RectCreationOptions()
+        var resultParent = UIModder.Create(new RectCreationOptions()
         {
-            Name = "UpperText",
+            Name = "UpperParent",
             Parent = _consoleImage.rectTransform,
             AnchorX = new Vector2(0, 1),
             AnchorY = new Vector2(0, 1),
             OffsetX = new Vector2(X_BORDER, -X_BORDER),
             OffsetY = new Vector2(INPUT_HEIGHT + Y_BORDER, -Y_BORDER * 2),
+        });
+
+        _resultText = UIModder.Create(new RectCreationOptions()
+        {
+            Name = "UpperText",
+            Parent = resultParent,
+            Pivot = new Vector2(0, 1),
+            AnchorX = new Vector2(0, 1),
+            AnchorY = new Vector2(0, 1),
         }).AddText(new TextCreationOptions()
         {
             Alignment = TextAlignmentOptions.TopLeft,
             Font = UIModder.Fonts.Arial,
             FontSize = TEXT_SIZE,
             UseRichText = true,
+            OverflowMode = TextOverflowModes.ScrollRect,
             WordWrap = true,
         });
 
@@ -117,6 +127,14 @@ internal class UIHandler
             FontSize = TEXT_SIZE,
             WordWrap = false,
         });
+
+        var scroll = resultParent.gameObject.AddComponent<ScrollRect>();
+        scroll.horizontal = false;
+        scroll.horizontalScrollbar = null;
+        scroll.vertical = true;
+        scroll.verticalScrollbar = null;
+        scroll.content = _resultText.rectTransform;
+        scroll.viewport = scroll.rectTransform;
     }
 
     private const int INPUT_HEIGHT = 45;

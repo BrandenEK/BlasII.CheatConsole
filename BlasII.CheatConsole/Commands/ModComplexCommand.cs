@@ -84,6 +84,5 @@ public class ModComplexCommand : ModBaseCommand
 
             Write(command);
         }
-        Write(string.Empty);
     }
 }

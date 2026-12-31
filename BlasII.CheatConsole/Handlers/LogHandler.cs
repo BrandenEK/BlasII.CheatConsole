@@ -29,7 +29,7 @@ internal class LogHandler
     public void LogCommand(string text)
     {
         ModLog.Info($"[CONSOLE] > {text}");
-        AddLog($"<#D3D3D3>> {text}</color>");
+        AddLog($"<#AAAAAA>> {text}</color>");
     }
 
     public void LogInfo(string text)

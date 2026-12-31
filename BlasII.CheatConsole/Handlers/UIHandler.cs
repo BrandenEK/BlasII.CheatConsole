@@ -2,6 +2,8 @@
 using BlasII.ModdingAPI;
 using BlasII.ModdingAPI.Files;
 using Il2CppTMPro;
+using MelonLoader;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -88,8 +90,12 @@ internal class UIHandler
         if (_consoleImage == null)
             throw new System.Exception("UI has not been created yet!");
 
-        Canvas.ForceUpdateCanvases();
-        LayoutRebuilder.ForceRebuildLayoutImmediate(_resultScroll.content);
+        MelonCoroutines.Start(ScrollResultToBottomCoroutine());
+    }
+
+    private IEnumerator ScrollResultToBottomCoroutine()
+    {
+        yield return new WaitForEndOfFrame();
         _resultScroll.verticalNormalizedPosition = 0;
     }
 

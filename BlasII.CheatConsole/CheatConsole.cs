@@ -25,6 +25,7 @@ public class CheatConsole : BlasIIMod
     private bool _enabled = false;
 
     private HistoryHandler _historyHandler;
+    private LogHandler _logHandler;
     private TextHandler _textHandler;
     private UIHandler _uiHandler;
 
@@ -41,6 +42,7 @@ public class CheatConsole : BlasIIMod
         });
 
         _historyHandler = new HistoryHandler();
+        _logHandler = new LogHandler();
         _textHandler = new TextHandler();
         _uiHandler = new UIHandler(FileHandler);
     }

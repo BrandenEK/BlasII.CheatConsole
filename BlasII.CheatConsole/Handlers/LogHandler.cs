@@ -1,0 +1,33 @@
+﻿using System.Collections.Generic;
+
+namespace BlasII.CheatConsole.Handlers;
+
+/// <summary>
+/// Handles logging all commands and outputs
+/// </summary>
+internal class LogHandler
+{
+    private readonly List<string> _log = new();
+
+    public void LogCommand(string text)
+    {
+        AddLog($"<#D3D3D3>> {text}</color>");
+    }
+
+    public void LogInfo(string text)
+    {
+        AddLog(text);
+    }
+
+    public void LogError(string text)
+    {
+        AddLog($"<$FF0000>{text}</color>");
+    }
+
+    private void AddLog(string text)
+    {
+        _log.Add(text);
+    }
+
+    private const int MAX_LOGS = 250;
+}

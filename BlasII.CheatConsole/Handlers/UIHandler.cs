@@ -51,11 +51,22 @@ internal class UIHandler
 
     public void UpdateInputText(string text)
     {
+        if (_consoleImage == null)
+            throw new System.Exception("UI has not been created yet!");
+
         bool hasText = text.Length > 0;
 
         _inputText.text = hasText ? text : "Begin typing a command...";
         _inputText.fontStyle = hasText ? FontStyles.Normal : FontStyles.Italic;
         _inputText.color = hasText ? Color.white : Color.gray;
+    }
+
+    public void UpdateResultText(string text)
+    {
+        if (_consoleImage == null)
+            throw new System.Exception("UI has not been created yet!");
+
+        _resultText.text = text;
     }
 
     private void CreateUI()

@@ -1,5 +1,6 @@
 ﻿using BlasII.ModdingAPI;
 using System.Collections.Generic;
+using System.Text;
 
 namespace BlasII.CheatConsole.Handlers;
 
@@ -9,6 +10,16 @@ namespace BlasII.CheatConsole.Handlers;
 internal class LogHandler
 {
     private readonly List<string> _log = new();
+
+    public string CalculateLogText()
+    {
+        var sb = new StringBuilder();
+
+        foreach (var line in _log)
+            sb.AppendLine(line);
+
+        return sb.ToString();
+    }
 
     public void LogCommand(string text)
     {
@@ -25,7 +36,7 @@ internal class LogHandler
     public void LogError(string text)
     {
         ModLog.Error($"[CONSOLE] > {text}");
-        AddLog($"<$FF0000>{text}</color>");
+        AddLog($"<#FF0000>{text}</color>");
     }
 
     private void AddLog(string text)

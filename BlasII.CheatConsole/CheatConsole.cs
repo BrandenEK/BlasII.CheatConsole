@@ -65,13 +65,20 @@ public class CheatConsole : BlasIIMod
         if (_enabled)
         {
             if (InputHandler.GetKeyDown("PreviousCommand"))
-                _textHandler.UpdateText(_historyHandler.GetPreviousCommand());
+            {
+                string command = _historyHandler.GetPreviousCommand();
+                _textHandler.UpdateText(command);
+                _uiHandler.UpdateInputText(command);
+            }
 
             if (InputHandler.GetKeyDown("NextCommand"))
-                _textHandler.UpdateText(_historyHandler.GetNextCommand());
+            {
+                string command = _historyHandler.GetNextCommand();
+                _textHandler.UpdateText(command);
+                _uiHandler.UpdateInputText(command);
+            }
 
             _textHandler.ProcessKeyInput();
-            _uiHandler.UpdateInputText(_textHandler.GetCurrentText());
         }
 
         bool canToggle = _enabled || (!InputHandler.InputBlocked && SceneHelper.GameSceneLoaded);
@@ -110,8 +117,14 @@ public class CheatConsole : BlasIIMod
         _historyHandler.ResetIndex();
     }
 
+    internal void OnInputChanged(string text)
+    {
+        _uiHandler.UpdateInputText(text);
+    }
+
     internal void OnCommandEntered(string command)
     {
+        _uiHandler.UpdateInputText(string.Empty);
         _historyHandler.StoreCommand(command);
         _historyHandler.ResetIndex();
 

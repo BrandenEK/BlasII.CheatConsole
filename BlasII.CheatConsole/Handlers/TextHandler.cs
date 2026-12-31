@@ -27,7 +27,10 @@ internal class TextHandler
             if (c == '\b')
             {
                 if (_currentText.Length > 0)
+                {
                     _currentText = _currentText[..^1];
+                    Main.CheatConsole.OnInputChanged(_currentText);
+                }
             }
             // Confirm
             else if (c == '\n' || c == '\r')
@@ -42,7 +45,10 @@ internal class TextHandler
             else
             {
                 if (c != ' ' || _currentText.Length > 0)
+                {
                     _currentText += c;
+                    Main.CheatConsole.OnInputChanged(_currentText);
+                }
             }
         }
     }

@@ -29,7 +29,7 @@ internal class LogHandler
     public void LogCommand(string text)
     {
         ModLog.Info($"[CONSOLE] > {text}");
-        AddLog($"<#AAAAAA>> {text}</color>");
+        AddLog($"<{GRAY_COLOR}>> {text}</color>");
     }
 
     public void LogInfo(string text)
@@ -41,7 +41,7 @@ internal class LogHandler
     public void LogError(string text)
     {
         ModLog.Error($"[CONSOLE] > {text}");
-        AddLog($"<#FF0000>{text}</color>");
+        AddLog($"<{RED_COLOR}>{text}</color>");
     }
 
     private void AddLog(string text)
@@ -50,4 +50,6 @@ internal class LogHandler
     }
 
     private const int MAX_LOGS = 250;
+    private const string GRAY_COLOR = "#AAAAAA";
+    private const string RED_COLOR = "#CC0000";
 }

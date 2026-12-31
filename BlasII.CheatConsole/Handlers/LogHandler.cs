@@ -51,5 +51,5 @@ internal class LogHandler
 
     private const int MAX_LOGS = 250;
     private const string GRAY_COLOR = "#AAAAAA";
-    private const string RED_COLOR = "#FF0000";
+    private const string RED_COLOR = "#CC0000";
 }

@@ -1,22 +1,21 @@
 ﻿using System.Collections.Generic;
 
-namespace BlasII.CheatConsole;
+namespace BlasII.CheatConsole.Handlers;
 
 /// <summary>
-/// Tracks the history of commands that have been entered
+/// Handles the history of commands that have been entered
 /// </summary>
-public class CommandHistory
+public class HistoryHandler
 {
-    private readonly List<string> _pastCommands = new List<string>();
+    private readonly List<string> _pastCommands = new();
 
     private int _currIdx = -1;
 
     /// <summary>
-    /// Logic whenever a command is entered
+    /// Adds the command to the history
     /// </summary>
-    public void OnEnterCommand(string command)
+    public void StoreCommand(string command)
     {
-        _currIdx = -1;
         _pastCommands.Insert(0, command);
 
         if (_pastCommands.Count > MAX_COMMANDS)
@@ -45,6 +44,14 @@ public class CommandHistory
 
         _currIdx = _currIdx <= 0 ? 0 : _currIdx - 1;
         return _pastCommands[_currIdx];
+    }
+
+    /// <summary>
+    /// Resets the command history index
+    /// </summary>
+    public void ResetIndex()
+    {
+        _currIdx = -1;
     }
 
     private const int MAX_COMMANDS = 10;

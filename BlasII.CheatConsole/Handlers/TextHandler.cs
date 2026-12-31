@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace BlasII.CheatConsole.Text;
+namespace BlasII.CheatConsole.Handlers;
 
 /// <summary>
 /// Handles modifying the player input text
@@ -34,7 +34,7 @@ internal class TextHandler
             {
                 if (_currentText.Length > 0)
                 {
-                    Main.CheatConsole.ProcessCommand(_currentText);
+                    Main.CheatConsole.OnCommandEntered(_currentText);
                     _currentText = string.Empty;
                 }
             }

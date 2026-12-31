@@ -5,7 +5,7 @@ using Il2CppTMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace BlasII.CheatConsole.UI;
+namespace BlasII.CheatConsole.Handlers;
 
 /// <summary>
 /// Handles displaying and updating the UI

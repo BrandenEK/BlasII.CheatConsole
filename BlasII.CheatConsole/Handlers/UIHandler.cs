@@ -135,6 +135,7 @@ internal class UIHandler
         scroll.verticalScrollbar = null;
         scroll.content = _resultText.rectTransform;
         scroll.viewport = scroll.rectTransform;
+        resultParent.gameObject.AddComponent<RectMask2D>();
     }
 
     private const int INPUT_HEIGHT = 45;

@@ -15,6 +15,7 @@ internal class UIHandler
     private Image _consoleImage;
     private TextMeshProUGUI _inputText;
     private TextMeshProUGUI _resultText;
+    private ScrollRect _resultScroll;
 
     private readonly Sprite _consoleSprite;
 
@@ -67,6 +68,19 @@ internal class UIHandler
             throw new System.Exception("UI has not been created yet!");
 
         _resultText.text = text;
+    }
+
+    public void ChangeScrollTemp(float amount)
+    {
+        _resultScroll.verticalNormalizedPosition += amount;
+        ModLog.Info(_resultScroll.verticalNormalizedPosition);
+    }
+
+    public void ScrollToBottom()
+    {
+        Canvas.ForceUpdateCanvases();
+        LayoutRebuilder.ForceRebuildLayoutImmediate(_resultScroll.content);
+        _resultScroll.verticalNormalizedPosition = 0;
     }
 
     private void CreateUI()
@@ -128,14 +142,19 @@ internal class UIHandler
             WordWrap = false,
         });
 
-        var scroll = resultParent.gameObject.AddComponent<ScrollRect>();
-        scroll.horizontal = false;
-        scroll.horizontalScrollbar = null;
-        scroll.vertical = true;
-        scroll.verticalScrollbar = null;
-        scroll.content = _resultText.rectTransform;
-        scroll.viewport = scroll.rectTransform;
+        _resultScroll = resultParent.gameObject.AddComponent<ScrollRect>();
+        _resultScroll.horizontal = false;
+        _resultScroll.horizontalScrollbar = null;
+        _resultScroll.vertical = true;
+        _resultScroll.verticalScrollbar = null;
+        _resultScroll.content = _resultText.rectTransform;
+        _resultScroll.viewport = _resultScroll.rectTransform;
+        
         resultParent.gameObject.AddComponent<RectMask2D>();
+
+        var fit = _resultText.gameObject.AddComponent<ContentSizeFitter>();
+        fit.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+        fit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
     }
 
     private const int INPUT_HEIGHT = 45;

@@ -80,6 +80,11 @@ public class CheatConsole : BlasIIMod
                 _uiHandler.UpdateInputText(command);
             }
 
+            if (UnityEngine.Input.GetKey(KeyCode.PageUp))
+                _uiHandler.ChangeScrollTemp(0.05f);
+            if (UnityEngine.Input.GetKey(KeyCode.PageDown))
+                _uiHandler.ChangeScrollTemp(-0.05f);
+
             _textHandler.ProcessKeyInput();
         }
 
@@ -107,6 +112,7 @@ public class CheatConsole : BlasIIMod
 
         _uiHandler.ShowConsole();
         _uiHandler.UpdateResultText(_logHandler.CalculateLogText());
+        _uiHandler.ScrollToBottom();
         _textHandler.UpdateText(string.Empty);
         _historyHandler.ResetIndex();
     }
@@ -116,6 +122,7 @@ public class CheatConsole : BlasIIMod
         InputHandler.InputBlocked = false;
 
         _uiHandler.HideConsole();
+        _uiHandler.ScrollToBottom();
         _textHandler.UpdateText(string.Empty);
         _historyHandler.ResetIndex();
     }
@@ -132,6 +139,7 @@ public class CheatConsole : BlasIIMod
         _historyHandler.ResetIndex();
         _logHandler.LogCommand(command);
         _uiHandler.UpdateResultText(_logHandler.CalculateLogText());
+        _uiHandler.ScrollToBottom();
 
         // Move this to a command handler ?
         ProcessCommand(command);

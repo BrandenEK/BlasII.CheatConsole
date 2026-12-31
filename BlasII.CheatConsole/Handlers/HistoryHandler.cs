@@ -47,5 +47,13 @@ public class HistoryHandler
         return _pastCommands[_currIdx];
     }
 
+    /// <summary>
+    /// Resets the command history index
+    /// </summary>
+    public void ResetIndex()
+    {
+        _currIdx = -1;
+    }
+
     private const int MAX_COMMANDS = 10;
 }

@@ -81,15 +81,9 @@ public class CheatConsole : BlasIIMod
             _enabled = !_enabled;
 
             if (_enabled)
-            {
-                _uiHandler.ShowConsole();
                 OnEnable();
-            }
             else
-            {
-                _uiHandler.HideConsole();
                 OnDisable();
-            }
         }
 
         foreach (var cmd in CommandRegister.Commands)
@@ -101,17 +95,19 @@ public class CheatConsole : BlasIIMod
     private void OnEnable()
     {
         InputHandler.InputBlocked = true;
-        ResetConsole();
+
+        _uiHandler.ShowConsole();
+        _textHandler.UpdateText(string.Empty);
+        _historyHandler.ResetIndex();
     }
 
     private void OnDisable()
     {
         InputHandler.InputBlocked = false;
-    }
 
-    private void ResetConsole()
-    {
+        _uiHandler.HideConsole();
         _textHandler.UpdateText(string.Empty);
+        _historyHandler.ResetIndex();
     }
 
     /// <summary>

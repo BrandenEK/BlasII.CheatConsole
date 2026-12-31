@@ -106,6 +106,7 @@ public class CheatConsole : BlasIIMod
         InputHandler.InputBlocked = true;
 
         _uiHandler.ShowConsole();
+        _uiHandler.UpdateResultText(_logHandler.CalculateLogText());
         _textHandler.UpdateText(string.Empty);
         _historyHandler.ResetIndex();
     }

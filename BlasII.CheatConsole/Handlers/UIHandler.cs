@@ -117,11 +117,6 @@ internal class UIHandler
             FontSize = TEXT_SIZE,
             WordWrap = false,
         });
-
-        _resultText.text = "Cheat Console ready for use.  Type help to display a list of commands.\n<#D3D3D3>> help</color>\nAvailable commands: help, health, fervour, guilt\n<#D3D3D3>> health fill</color>\nHealth has been filled to max (320)";
-        _inputText.text = "Begin typing a command...";
-        _inputText.color = Color.gray;
-        _inputText.fontStyle = FontStyles.Italic;
     }
 
     private const int INPUT_HEIGHT = 45;

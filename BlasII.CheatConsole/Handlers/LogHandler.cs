@@ -11,6 +11,11 @@ internal class LogHandler
 {
     private readonly List<string> _log = new();
 
+    public LogHandler()
+    {
+        _log.Add("Cheat Console ready for use.  Type help to display a list of commands.");
+    }
+
     public string CalculateLogText()
     {
         var sb = new StringBuilder();

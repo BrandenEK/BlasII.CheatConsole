@@ -12,11 +12,10 @@ public class HistoryHandler
     private int _currIdx = -1;
 
     /// <summary>
-    /// Logic whenever a command is entered
+    /// Adds the command to the history
     /// </summary>
-    public void OnEnterCommand(string command)
+    public void StoreCommand(string command)
     {
-        _currIdx = -1;
         _pastCommands.Insert(0, command);
 
         if (_pastCommands.Count > MAX_COMMANDS)

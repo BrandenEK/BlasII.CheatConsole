@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using BlasII.ModdingAPI;
+using System.Collections.Generic;
 
 namespace BlasII.CheatConsole.Handlers;
 
@@ -11,16 +12,19 @@ internal class LogHandler
 
     public void LogCommand(string text)
     {
+        ModLog.Info($"[CONSOLE] > {text}");
         AddLog($"<#D3D3D3>> {text}</color>");
     }
 
     public void LogInfo(string text)
     {
+        ModLog.Info($"[CONSOLE] {text}");
         AddLog(text);
     }
 
     public void LogError(string text)
     {
+        ModLog.Error($"[CONSOLE] > {text}");
         AddLog($"<$FF0000>{text}</color>");
     }
 

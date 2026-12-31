@@ -129,9 +129,20 @@ public class CheatConsole : BlasIIMod
         _uiHandler.UpdateInputText(string.Empty);
         _historyHandler.StoreCommand(command);
         _historyHandler.ResetIndex();
+        _logHandler.LogCommand(command);
 
         // Move this to a command handler ?
         ProcessCommand(command);
+    }
+
+    internal void OnInfoLogged(string text)
+    {
+        _logHandler.LogInfo(text);
+    }
+
+    internal void OnErrorLogged(string text)
+    {
+        _logHandler.LogError(text);
     }
 
     /// <summary>
@@ -139,12 +150,10 @@ public class CheatConsole : BlasIIMod
     /// </summary>
     private void ProcessCommand(string command)
     {
-        ModLog.Custom("[CONSOLE] " + command, System.Drawing.Color.White);
-
         command = command.Trim();
         if (string.IsNullOrEmpty(command))
         {
-            ModLog.Error($"[CONSOLE] No command was entered!");
+            _logHandler.LogError("No command was entered!");
             return;
         }
 
@@ -157,7 +166,7 @@ public class CheatConsole : BlasIIMod
         ModBaseCommand cmd = CommandRegister.Commands.FirstOrDefault(x => x.Name == name);
         if (cmd == null)
         {
-            ModLog.Error($"[CONSOLE] Command '{name}' is not a valid command!");
+            _logHandler.LogError($"Command '{name}' is not a valid command!");
             _helpCommand.Execute([]);
             return;
         }
@@ -168,7 +177,7 @@ public class CheatConsole : BlasIIMod
         }
         catch (System.Exception ex)
         {
-            ModLog.Error($"[CONSOLE] Command '{name}' failed to execute - {ex}");
+            _logHandler.LogError($"Command '{name}' failed to execute - {ex}");
         }
     }
 

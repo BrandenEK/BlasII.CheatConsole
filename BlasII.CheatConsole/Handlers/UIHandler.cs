@@ -70,14 +70,24 @@ internal class UIHandler
         _resultText.text = text;
     }
 
-    public void ChangeScrollTemp(float amount)
+    public void ScrollResultByAmount(float input)
     {
-        _resultScroll.verticalNormalizedPosition += amount;
-        ModLog.Info(_resultScroll.verticalNormalizedPosition);
+        if (_consoleImage == null)
+            throw new System.Exception("UI has not been created yet!");
+
+        float scrollableHeight = _resultScroll.content.rect.height - _resultScroll.viewport.rect.height;
+        if (scrollableHeight <= 0f)
+            return;
+
+        float delta = (input * SCROLL_PIXELS_PER_SECOND * Time.unscaledDeltaTime) / scrollableHeight;
+        _resultScroll.verticalNormalizedPosition = Mathf.Clamp01(_resultScroll.verticalNormalizedPosition + delta);
     }
 
-    public void ScrollToBottom()
+    public void ScrollResultToBottom()
     {
+        if (_consoleImage == null)
+            throw new System.Exception("UI has not been created yet!");
+
         Canvas.ForceUpdateCanvases();
         LayoutRebuilder.ForceRebuildLayoutImmediate(_resultScroll.content);
         _resultScroll.verticalNormalizedPosition = 0;
@@ -149,6 +159,7 @@ internal class UIHandler
         _resultScroll.verticalScrollbar = null;
         _resultScroll.content = _resultText.rectTransform;
         _resultScroll.viewport = _resultScroll.rectTransform;
+        _resultScroll.movementType = ScrollRect.MovementType.Clamped;
         
         resultParent.gameObject.AddComponent<RectMask2D>();
 
@@ -161,4 +172,5 @@ internal class UIHandler
     private const int TEXT_SIZE = 26;
     private const int X_BORDER = 20;
     private const int Y_BORDER = 5;
+    private const int SCROLL_PIXELS_PER_SECOND = 750;
 }

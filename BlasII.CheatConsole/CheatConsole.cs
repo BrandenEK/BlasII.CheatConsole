@@ -39,6 +39,8 @@ public class CheatConsole : BlasIIMod
             { "ToggleConsole", KeyCode.Backslash },
             { "PreviousCommand", KeyCode.UpArrow },
             { "NextCommand", KeyCode.DownArrow },
+            { "ScrollUp", KeyCode.PageUp },
+            { "ScrollDown", KeyCode.PageDown },
         });
 
         _historyHandler = new HistoryHandler();
@@ -72,18 +74,21 @@ public class CheatConsole : BlasIIMod
                 _textHandler.UpdateText(command);
                 _uiHandler.UpdateInputText(command);
             }
-
-            if (InputHandler.GetKeyDown("NextCommand"))
+            else if (InputHandler.GetKeyDown("NextCommand"))
             {
                 string command = _historyHandler.GetNextCommand();
                 _textHandler.UpdateText(command);
                 _uiHandler.UpdateInputText(command);
             }
 
-            if (UnityEngine.Input.GetKey(KeyCode.PageUp))
-                _uiHandler.ChangeScrollTemp(0.05f);
-            if (UnityEngine.Input.GetKey(KeyCode.PageDown))
-                _uiHandler.ChangeScrollTemp(-0.05f);
+            if (InputHandler.GetKey("ScrollUp"))
+            {
+                _uiHandler.ScrollResultByAmount(1);
+            }
+            else if (InputHandler.GetKey("ScrollDown"))
+            {
+                _uiHandler.ScrollResultByAmount(-1);
+            }
 
             _textHandler.ProcessKeyInput();
         }
@@ -112,7 +117,7 @@ public class CheatConsole : BlasIIMod
 
         _uiHandler.ShowConsole();
         _uiHandler.UpdateResultText(_logHandler.CalculateLogText());
-        _uiHandler.ScrollToBottom();
+        _uiHandler.ScrollResultToBottom();
         _textHandler.UpdateText(string.Empty);
         _historyHandler.ResetIndex();
     }
@@ -122,7 +127,7 @@ public class CheatConsole : BlasIIMod
         InputHandler.InputBlocked = false;
 
         _uiHandler.HideConsole();
-        _uiHandler.ScrollToBottom();
+        _uiHandler.ScrollResultToBottom();
         _textHandler.UpdateText(string.Empty);
         _historyHandler.ResetIndex();
     }
@@ -139,7 +144,7 @@ public class CheatConsole : BlasIIMod
         _historyHandler.ResetIndex();
         _logHandler.LogCommand(command);
         _uiHandler.UpdateResultText(_logHandler.CalculateLogText());
-        _uiHandler.ScrollToBottom();
+        _uiHandler.ScrollResultToBottom();
 
         // Move this to a command handler ?
         ProcessCommand(command);

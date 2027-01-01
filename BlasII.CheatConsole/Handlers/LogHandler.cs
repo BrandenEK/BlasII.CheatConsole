@@ -40,7 +40,7 @@ internal class LogHandler
 
     public void LogError(string text)
     {
-        ModLog.Error($"[CONSOLE] > {text}");
+        ModLog.Error($"[CONSOLE] {text}");
         AddLog($"<{RED_COLOR}>{text}</color>");
     }
 

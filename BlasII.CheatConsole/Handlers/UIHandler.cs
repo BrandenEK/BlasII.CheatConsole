@@ -132,13 +132,15 @@ internal class UIHandler
             Pivot = new Vector2(0, 1),
             AnchorX = new Vector2(0, 1),
             AnchorY = new Vector2(0, 1),
+            OffsetX = Vector2.zero,
+            OffsetY = Vector2.zero,
         }).AddText(new TextCreationOptions()
         {
             Alignment = TextAlignmentOptions.TopLeft,
             Font = UIModder.Fonts.Arial,
             FontSize = TEXT_SIZE,
             UseRichText = true,
-            OverflowMode = TextOverflowModes.ScrollRect,
+            OverflowMode = TextOverflowModes.Overflow,
             WordWrap = true,
         });
 

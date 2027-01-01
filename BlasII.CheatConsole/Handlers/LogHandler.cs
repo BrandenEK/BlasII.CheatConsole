@@ -58,7 +58,7 @@ internal class LogHandler
         _log.Enqueue(text);
     }
 
-    private const int MAX_LOGS = 16;
+    private const int MAX_LOGS = 400;
     private const string GRAY_COLOR = "#AAAAAA";
     private const string RED_COLOR = "#CC0000";
 }

@@ -19,11 +19,11 @@ internal class UIHandler
     private TextMeshProUGUI _resultText;
     private ScrollRect _resultScroll;
 
-    private readonly Sprite _consoleSprite;
+    private readonly Sprite _backgroundSprite;
 
     public UIHandler(FileHandler file)
     {
-        file.LoadDataAsSprite("background.png", out _consoleSprite, new SpriteImportOptions()
+        file.LoadDataAsSprite("background-console.png", out _backgroundSprite, new SpriteImportOptions()
         {
             Border = new Vector4(150, 45, 150, 10),
             Pivot = Vector2.zero
@@ -110,7 +110,7 @@ internal class UIHandler
             Pivot = Vector2.zero,
         }).AddImage(new ImageCreationOptions()
         {
-            Sprite = _consoleSprite,
+            Sprite = _backgroundSprite,
             Type = Image.Type.Tiled,
             Color = new Color(1, 1, 1, 0.8f),
         });

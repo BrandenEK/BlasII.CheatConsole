@@ -9,11 +9,18 @@ namespace BlasII.CheatConsole.Handlers;
 /// </summary>
 internal class LogHandler
 {
-    private readonly List<string> _log = new();
+    private readonly Queue<string> _log = new(MAX_LOGS);
 
     public LogHandler()
     {
-        _log.Add("Cheat Console ready for use.  Type help to display a list of commands.");
+        ResetLogs();
+    }
+
+    public void ResetLogs()
+    {
+        _log.Clear();
+        _log.Enqueue("Cheat Console ready for use. Type help to display a list of commands.");
+        _log.Enqueue("Use PgUp/PgDown to scroll the console. Use Up/Down arrow to recall previous commands.");
     }
 
     public string CalculateLogText()
@@ -46,10 +53,13 @@ internal class LogHandler
 
     private void AddLog(string text)
     {
-        _log.Add(text);
+        while (_log.Count >= MAX_LOGS)
+            _log.Dequeue();
+
+        _log.Enqueue(text);
     }
 
-    private const int MAX_LOGS = 250;
+    private const int MAX_LOGS = 400;
     private const string GRAY_COLOR = "#AAAAAA";
     private const string RED_COLOR = "#CC0000";
 }

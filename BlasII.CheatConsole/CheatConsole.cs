@@ -62,6 +62,14 @@ public class CheatConsole : BlasIIMod
     }
 
     /// <summary>
+    /// Clear log history when exiting the game
+    /// </summary>
+    protected override void OnExitGame()
+    {
+        _logHandler.ResetLogs();
+    }
+
+    /// <summary>
     /// Process input and update commands
     /// </summary>
     protected override void OnUpdate()

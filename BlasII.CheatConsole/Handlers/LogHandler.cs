@@ -19,7 +19,8 @@ internal class LogHandler
     public void ResetLogs()
     {
         _log.Clear();
-        _log.Enqueue("Cheat Console ready for use.  Type help to display a list of commands.");
+        _log.Enqueue("Cheat Console ready for use. Type help to display a list of commands.");
+        _log.Enqueue("Use PgUp/PgDown to scroll the console. Use Up/Down arrow to recall previous commands.");
     }
 
     public string CalculateLogText()

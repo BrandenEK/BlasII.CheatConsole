@@ -13,6 +13,12 @@ internal class LogHandler
 
     public LogHandler()
     {
+        ResetLogs();
+    }
+
+    public void ResetLogs()
+    {
+        _log.Clear();
         _log.Enqueue("Cheat Console ready for use.  Type help to display a list of commands.");
     }
 
